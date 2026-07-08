@@ -54,7 +54,8 @@ export default function Home() {
     addLog(`Batch size configured to ${batchSize} rows.`, 'info');
 
     try {
-      const response = await fetch('http://localhost:5000/api/import', {
+      const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
+      const response = await fetch(`${backendUrl}/api/import`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ headers, rows, batchSize }),
@@ -93,7 +94,7 @@ export default function Home() {
 
           if (dataJson) {
             const data = JSON.parse(dataJson);
-            
+
             if (eventName === 'start') {
               addLog(`Backend importing started. Total rows: ${data.totalRows}`, 'info');
             } else if (eventName === 'batch_start') {
@@ -115,11 +116,11 @@ export default function Home() {
             } else if (eventName === 'complete') {
               addLog('All batches processed successfully!', 'success');
               addLog(`Successfully mapped: ${data.importedCount}. Skipped: ${data.skippedCount}`, 'info');
-              
+
               setImportedLeads(data.imported);
               setSkippedLeads(data.skipped);
               setIsImportComplete(true);
-              
+
               setTimeout(() => setStep('RESULTS'), 1500);
             } else if (eventName === 'fatal_error' || eventName === 'batch_error') {
               addLog(`Error reported: ${data.error || 'Transient batch failure'}`, 'error');
@@ -199,9 +200,9 @@ export default function Home() {
               <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px' }}>
                   <label htmlFor="batchSize" style={{ fontWeight: 600, color: 'var(--text-secondary)' }}>Batch Size:</label>
-                  <select 
+                  <select
                     id="batchSize"
-                    value={batchSize} 
+                    value={batchSize}
                     onChange={(e) => setBatchSize(Number(e.target.value))}
                     style={{
                       background: 'var(--bg-secondary)',
@@ -228,13 +229,13 @@ export default function Home() {
 
         {step === 'IMPORTING' && (
           <div style={{ width: '100%', maxWidth: '800px' }}>
-            <ProgressDisplay 
-              totalRows={rows.length} 
-              processed={processed} 
-              importedCount={importedLeads.length} 
-              skippedCount={skippedLeads.length} 
-              logs={logs} 
-              isComplete={isImportComplete} 
+            <ProgressDisplay
+              totalRows={rows.length}
+              processed={processed}
+              importedCount={importedLeads.length}
+              skippedCount={skippedLeads.length}
+              logs={logs}
+              isComplete={isImportComplete}
               onCancel={() => abortController?.abort()}
             />
           </div>
@@ -244,7 +245,7 @@ export default function Home() {
           <ResultsTable importedLeads={importedLeads} skippedLeads={skippedLeads} onReset={() => setStep('UPLOAD')} />
         )}
       </main>
-      
+
       <footer style={{ marginTop: '40px', borderTop: '1px solid var(--border-color)', paddingTop: '20px', textAlign: 'center', fontSize: '12px', color: 'var(--text-muted)' }}>
         <p>&copy; 2026 GrowEasy CRM Importer. Premium AI Data Integration Engine.</p>
       </footer>
