@@ -1,0 +1,6 @@
+Registration Date,Customer Name,Mails,Mobile,Firm,City Location,Status Label,Remarks Info,Ad Channel
+2026-06-15 10:20:00,Amit Sharma,amit.sharma@example.com, +91 9999888877,Sharma Traders,Delhi,interested,Wants call back tomorrow,leads_on_demand
+2026-06-16 11:30:15,Rohan Gupta,"rohan.g@work.com, rohan.personal@gmail.com", +91 8888777766,Gupta Systems,Noida,not connected,Not answering call,meridian_tower
+2026-06-17 12:45:00,Deepak Verma,deepak@verma.com,"+91 7777666655, +91 6666555544",Verma & Sons,Gurugram,closed lead,"Deal closed, payment received",sarjapur_plots
+2026-06-18 14:00:00,Invalid Row Lead,,,,,interested,This row has no phone or email and should be skipped by the AI rules,eden_park
+2026-06-19 16:30:22,Vikram Singh,vikram.singh@example.com,,Singh Logistics,Jaipur,junk lead,Number is out of service,varah_swamy
