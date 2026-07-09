@@ -67,17 +67,22 @@ Respond ONLY with a valid JSON array of objects following this format:
       return this.mockExtractBatch(headers, rows, batchIndexOffset);
     }
 
-    const systemPrompt = this.generateSystemPrompt(headers);
-    const userPrompt = `Batch records:\n${JSON.stringify(
-      rows.map((row, idx) => ({ ...row, _row_index: batchIndexOffset + idx })),
-      null,
-      2
-    )}`;
+    try {
+      const systemPrompt = this.generateSystemPrompt(headers);
+      const userPrompt = `Batch records:\n${JSON.stringify(
+        rows.map((row, idx) => ({ ...row, _row_index: batchIndexOffset + idx })),
+        null,
+        2
+      )}`;
 
-    if (this.geminiClient) {
-      return retryWithBackoff(() => this.extractWithGemini(systemPrompt, userPrompt));
-    } else {
-      return retryWithBackoff(() => this.extractWithOpenAI(systemPrompt, userPrompt));
+      if (this.geminiClient) {
+        return await retryWithBackoff(() => this.extractWithGemini(systemPrompt, userPrompt));
+      } else {
+        return await retryWithBackoff(() => this.extractWithOpenAI(systemPrompt, userPrompt));
+      }
+    } catch (apiError) {
+      console.error(`AI API failed: ${apiError.message}. Falling back to Heuristic Mode for this batch.`);
+      return this.mockExtractBatch(headers, rows, batchIndexOffset);
     }
   }
 
